@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react'
 import {
+  MAX_TITLE_LENGTH,
   countRemaining,
   createTask,
   filterTasks,
@@ -61,11 +62,17 @@ export default function App() {
             value={title}
             onChange={(e) => setTitle(e.target.value)}
             aria-invalid={error ? 'true' : 'false'}
-            aria-describedby={error ? 'task-error' : undefined}
+            aria-describedby={error ? 'task-counter task-error' : 'task-counter'}
             autoComplete="off"
           />
           <button type="submit">Thêm</button>
         </div>
+        <p
+          id="task-counter"
+          className={`counter${title.trim().length > MAX_TITLE_LENGTH ? ' over' : ''}`}
+        >
+          {title.trim().length}/{MAX_TITLE_LENGTH} ký tự
+        </p>
         {error && (
           <p id="task-error" className="error" role="alert">
             {error}
