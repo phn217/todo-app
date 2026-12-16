@@ -143,7 +143,20 @@ input:focus-visible {
   margin: 12px 0 0;
 }
 
-.remaining {
+.footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
   margin-top: 16px;
+}
+
+.remaining {
+  margin: 0;
   color: var(--muted);
+}
+
+.clear-done {
+  padding: 6px 12px;
+  font-size: 0.85rem;
 }

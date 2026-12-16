@@ -13,6 +13,7 @@ test('thêm rồi hoàn thành một việc', async ({ page }) => {
   await expect(page.getByText('Còn 0 việc')).toBeVisible()
 })
 
+// exact: true vì Playwright so tên theo kiểu "chứa chuỗi": 'Đã xong' cũng khớp nút 'Xóa việc đã xong'.
 test('thêm → hoàn thành → lọc', async ({ page }) => {
   await page.goto('/')
   await addTask(page, 'Mua sữa')
@@ -20,11 +21,11 @@ test('thêm → hoàn thành → lọc', async ({ page }) => {
   await page.getByRole('checkbox', { name: 'Nộp báo cáo' }).check()
   await expect(page.getByText('Còn 1 việc')).toBeVisible()
 
-  await page.getByRole('button', { name: 'Đã xong' }).click()
+  await page.getByRole('button', { name: 'Đã xong', exact: true }).click()
   await expect(page.getByRole('listitem')).toHaveCount(1)
   await expect(page.getByText('Nộp báo cáo')).toBeVisible()
 
-  await page.getByRole('button', { name: 'Chưa xong' }).click()
+  await page.getByRole('button', { name: 'Chưa xong', exact: true }).click()
   await expect(page.getByRole('listitem')).toHaveCount(1)
   await expect(page.getByText('Mua sữa')).toBeVisible()
 })

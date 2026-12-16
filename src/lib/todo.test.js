@@ -1,6 +1,7 @@
 // Unit test cho các hàm thuần trong todo.js
 import { describe, it, expect } from 'vitest'
 import {
+  clearDone,
   countRemaining,
   createTask,
   filterTasks,
@@ -100,5 +101,16 @@ describe('countRemaining', () => {
 
   it('danh sách rỗng thì còn 0 việc', () => {
     expect(countRemaining([])).toBe(0)
+  })
+})
+
+describe('clearDone', () => {
+  it('bỏ mọi việc đã xong, giữ thứ tự các việc chưa xong', () => {
+    expect(clearDone(sample()).map((t) => t.id)).toEqual(['1', '3'])
+  })
+
+  it('không có việc đã xong thì danh sách giữ nguyên', () => {
+    const tasks = sample().filter((t) => !t.done)
+    expect(clearDone(tasks)).toEqual(tasks)
   })
 })

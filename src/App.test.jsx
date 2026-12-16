@@ -105,3 +105,18 @@ it('đếm ký tự ngay khi gõ (không tính khoảng trắng hai đầu) và 
   await user.paste('a'.repeat(101))
   expect(screen.getByText('101/100 ký tự')).toHaveClass('over')
 })
+
+it('nút "Xóa việc đã xong" chỉ hiện khi có việc đã xong và chỉ xóa các việc đó', async () => {
+  const user = userEvent.setup()
+  render(<App />)
+  await addTask(user, 'Mua sữa')
+  await addTask(user, 'Nộp báo cáo')
+  expect(screen.queryByRole('button', { name: 'Xóa việc đã xong' })).not.toBeInTheDocument()
+
+  await user.click(screen.getByRole('checkbox', { name: 'Nộp báo cáo' }))
+  await user.click(screen.getByRole('button', { name: 'Xóa việc đã xong' }))
+
+  expect(screen.queryByText('Nộp báo cáo')).not.toBeInTheDocument()
+  expect(screen.getByText('Mua sữa')).toBeInTheDocument()
+  expect(screen.queryByRole('button', { name: 'Xóa việc đã xong' })).not.toBeInTheDocument()
+})
