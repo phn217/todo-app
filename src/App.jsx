@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react'
 import {
   MAX_TITLE_LENGTH,
+  clearDone,
   countRemaining,
   createTask,
   filterTasks,
@@ -48,7 +49,12 @@ export default function App() {
     setTasks((prev) => removeTask(prev, id))
   }
 
+  function handleClearDone() {
+    setTasks((prev) => clearDone(prev))
+  }
+
   const visible = filterTasks(tasks, filter)
+  const doneCount = tasks.length - countRemaining(tasks)
 
   return (
     <main className="app">
@@ -112,7 +118,14 @@ export default function App() {
       </ul>
       {visible.length === 0 && <p className="empty">Không có công việc nào.</p>}
 
-      <p className="remaining">Còn {countRemaining(tasks)} việc</p>
+      <div className="footer">
+        <p className="remaining">Còn {countRemaining(tasks)} việc</p>
+        {doneCount > 0 && (
+          <button type="button" className="clear-done" onClick={handleClearDone}>
+            Xóa việc đã xong
+          </button>
+        )}
+      </div>
     </main>
   )
 }

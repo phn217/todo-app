@@ -57,3 +57,8 @@ export function filterTasks(tasks, filter) {
 export function countRemaining(tasks) {
   return tasks.filter((t) => !t.done).length
 }
+
+/** Bỏ mọi việc đã xong, giữ các việc chưa xong theo đúng thứ tự. */
+export function clearDone(tasks) {
+  return tasks.filter((t) => !t.done)
+}
