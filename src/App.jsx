@@ -51,7 +51,7 @@ export default function App() {
 
   return (
     <main className="app">
-      <h1>Việc cần làm</h1>
+      <h1>Việc cần làm hôm nay</h1>
 
       <form className="add-form" onSubmit={handleAdd} noValidate>
         <label htmlFor="task-title">Tên công việc</label>
