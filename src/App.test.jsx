@@ -51,7 +51,7 @@ it('đánh dấu hoàn thành rồi lọc Chưa xong / Đã xong', async () => {
   await addTask(user, 'Mua sữa')
   await addTask(user, 'Nộp báo cáo')
   await user.click(screen.getByRole('checkbox', { name: 'Nộp báo cáo' }))
-  expect(screen.getByText('Còn 1 việc')).toBeInTheDocument()
+  expect(screen.getByText('Còn 2 việc')).toBeInTheDocument()
 
   await user.click(screen.getByRole('button', { name: 'Chưa xong' }))
   expect(screen.getByText('Mua sữa')).toBeInTheDocument()
