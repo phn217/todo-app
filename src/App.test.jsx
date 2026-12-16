@@ -87,3 +87,8 @@ it('danh sách được lưu vào localStorage và hiện lại khi mở trang l
   expect(screen.getByText('Mua sữa')).toBeInTheDocument()
   expect(JSON.parse(localStorage.getItem('todos'))).toHaveLength(1)
 })
+
+it('hiện tiêu đề trang "Việc cần làm hôm nay"', () => {
+  render(<App />)
+  expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent('Việc cần làm hôm nay')
+})

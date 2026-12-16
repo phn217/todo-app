@@ -41,3 +41,8 @@ test('tải lại trang vẫn còn danh sách và trạng thái hoàn thành', a
   await expect(page.getByRole('checkbox', { name: 'Gọi điện' })).toBeChecked()
   await expect(page.getByText('Còn 1 việc')).toBeVisible()
 })
+
+test('tab trình duyệt hiện đúng tiêu đề trang', async ({ page }) => {
+  await page.goto('/')
+  await expect(page).toHaveTitle('Việc cần làm hôm nay')
+})
