@@ -1,0 +1,43 @@
+// E2E: chạy trên trình duyệt thật, với bản build giống hệt bản deploy
+import { test, expect } from '@playwright/test'
+
+async function addTask(page, title) {
+  await page.getByLabel('Tên công việc').fill(title)
+  await page.getByRole('button', { name: 'Thêm' }).click()
+}
+
+test('thêm rồi hoàn thành một việc', async ({ page }) => {
+  await page.goto('/')
+  await addTask(page, 'Nộp báo cáo')
+  await page.getByRole('checkbox', { name: 'Nộp báo cáo' }).check()
+  await expect(page.getByText('Còn 0 việc')).toBeVisible()
+})
+
+test('thêm → hoàn thành → lọc', async ({ page }) => {
+  await page.goto('/')
+  await addTask(page, 'Mua sữa')
+  await addTask(page, 'Nộp báo cáo')
+  await page.getByRole('checkbox', { name: 'Nộp báo cáo' }).check()
+  await expect(page.getByText('Còn 1 việc')).toBeVisible()
+
+  await page.getByRole('button', { name: 'Đã xong' }).click()
+  await expect(page.getByRole('listitem')).toHaveCount(1)
+  await expect(page.getByText('Nộp báo cáo')).toBeVisible()
+
+  await page.getByRole('button', { name: 'Chưa xong' }).click()
+  await expect(page.getByRole('listitem')).toHaveCount(1)
+  await expect(page.getByText('Mua sữa')).toBeVisible()
+})
+
+test('tải lại trang vẫn còn danh sách và trạng thái hoàn thành', async ({ page }) => {
+  await page.goto('/')
+  await addTask(page, 'Mua sữa')
+  await addTask(page, 'Gọi điện')
+  await page.getByRole('checkbox', { name: 'Gọi điện' }).check()
+
+  await page.reload()
+
+  await expect(page.getByRole('listitem')).toHaveCount(2)
+  await expect(page.getByRole('checkbox', { name: 'Gọi điện' })).toBeChecked()
+  await expect(page.getByText('Còn 1 việc')).toBeVisible()
+})
