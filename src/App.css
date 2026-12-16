@@ -62,6 +62,17 @@ input:focus-visible {
   outline-offset: 2px;
 }
 
+.counter {
+  margin: 6px 0 0;
+  font-size: 0.85rem;
+  color: var(--muted);
+}
+
+.counter.over {
+  color: var(--danger);
+  font-weight: 600;
+}
+
 .error {
   color: var(--danger);
   margin: 6px 0 0;

@@ -92,3 +92,16 @@ it('hiện tiêu đề trang "Việc cần làm hôm nay"', () => {
   render(<App />)
   expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent('Việc cần làm hôm nay')
 })
+
+it('đếm ký tự ngay khi gõ (không tính khoảng trắng hai đầu) và báo khi vượt 100', async () => {
+  const user = userEvent.setup()
+  render(<App />)
+  expect(screen.getByText('0/100 ký tự')).toBeInTheDocument()
+  await user.type(screen.getByLabelText('Tên công việc'), '  Mua sữa  ')
+  expect(screen.getByText('7/100 ký tự')).toBeInTheDocument()
+
+  await user.clear(screen.getByLabelText('Tên công việc'))
+  await user.click(screen.getByLabelText('Tên công việc'))
+  await user.paste('a'.repeat(101))
+  expect(screen.getByText('101/100 ký tự')).toHaveClass('over')
+})
